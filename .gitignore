@@ -1,0 +1,89 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Editors / IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# KiCad
+*.kicad_prl
+*.kicad_pro.lock
+fp-info-cache
+*-backups/
+*.bak
+*.old
+*.orig
+*.rej
+*.kicad_wks.lock
+~*.kicad_sch
+~*.kicad_pcb
+
+# Generated fabrication outputs (publish via GitHub Releases / fab/releases)
+fab/releases/
+hardware/**/production/
+hardware/**/gerbers/
+hardware/**/*.gbr
+hardware/**/*.gbl
+hardware/**/*.gtl
+hardware/**/*.gts
+hardware/**/*.gbs
+hardware/**/*.gto
+hardware/**/*.gbo
+hardware/**/*.drl
+hardware/**/*.nc
+hardware/**/*.xln
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+
+# PlatformIO / embedded builds
+.pio/
+.pioenvs/
+.piolibdeps/
+build/
+dist/
+*.o
+*.obj
+*.a
+*.elf
+*.bin
+*.hex
+*.map
+*.lst
+*.su
+*.d
+
+# Measurement raw data (keep summary CSV/PNG in docs/measurements)
+*.wav
+*.tdms
+*.sac
+*.mat
+
+# Logs / coverage
+*.log
+coverage/
+.coverage
+htmlcov/
+
+# Secrets
+.env
+.env.*
+*.pem
+*.key
+
+# OS / temporary
+*.tmp
+*.temp
