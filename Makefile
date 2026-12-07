@@ -1,10 +1,11 @@
-.PHONY: help doctor sim fw hw-erc hw-drc clean
+.PHONY: help doctor sim bom fw hw-erc hw-drc clean
 
 help:
 	@echo "EdgeConix Amplifier — common targets"
 	@echo ""
 	@echo "  make doctor   Check local toolchain"
-	@echo "  make sim      Run all ngspice testbenches under sim/"
+	@echo "  make sim      Run all ngspice (.sp) and Python (.py) testbenches under sim/"
+	@echo "  make bom      Validate amp-core BOM CSV and print 100-unit cost rollup"
 	@echo "  make fw       Build firmware (Phase B, if firmware/ exists)"
 	@echo "  make hw-erc   Run KiCad ERC on all projects (requires kicad-cli)"
 	@echo "  make hw-drc   Run KiCad DRC on all projects (requires kicad-cli)"
@@ -29,6 +30,9 @@ doctor:
 
 sim:
 	@./tools/run_sims.sh
+
+bom:
+	@python3 tools/bom/check_bom.py
 
 fw:
 	@if [ -f firmware/Makefile ]; then $(MAKE) -C firmware; \

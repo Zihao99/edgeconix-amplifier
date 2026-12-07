@@ -1,0 +1,44 @@
+ref,block,qty,value,package,mount,mpn,manufacturer,lcsc,alt_mpn,lifecycle,unit_price_cny_100,phase,notes
+U1,Power Stage,1,TPA3255 Class-D 2xBTL,HTSSOP-44-EP-Top,SMT,TPA3255DDVR,TI,C468240,TPA3255DDV (tube),Active,20.00,v1,Top-side PowerPAD; buy from authorized distributor only (R1)
+L1-L4,Output Filter,4,10uH 15.5A Isat 13.2mR shielded,SMD-1265,SMT,SRP1265A-100M,Bourns,TBD,74437368100 (Wurth) / MWSA1206S-100MT (Sunlord),Active,11.50,v1,Carbonyl iron powder core; soft saturation; AEC-Q200
+C10-C13,Output Filter,4,0.68uF 100V 5% PET film,TH-5mm,THT,MKS2D036801F00JSSD,WIMA,TBD,R82EC3680AA60J (Kemet),Active,3.20,v1,SPICE-verified for 4-8ohm +/-1dB; upgrade to 250V for 48V build
+C14-C17,Output Filter,4,47nF 100V 5% C0G/film HF bypass,0805,SMT,C0805C473J1GEC7800,Kemet,TBD,GRM2195C2A473JA01D (Murata),Active,0.45,v1,Parallel with 0.68uF to suppress 450kHz switching ESL
+R10-R11,Output Filter,2,15R 2W 5% metal-oxide pulse,AXIAL-2W,THT,ROX2SJ15R,TE Connectivity,TBD,RSF200JB-73-15R (Yageo),Active,0.80,v1,Differential Zobel damper (>=2W pulse rated; 5W for prolonged 20kHz full-sine)
+C18-C19,Output Filter,2,0.47uF 100V 5% PET film,TH-5mm,THT,MKS2D034701E00JSSD,WIMA,TBD,R82EC3470AA60J (Kemet),Active,2.60,v1,Differential Zobel cap across BTL SPK+ and SPK-
+C20-C23,Power Stage,4,33nF 50V X7R bootstrap,0603,SMT,CL10B333KB8NNNC,Samsung,TBD,GRM188R71H333KA61D (Murata),Active,0.05,v1,Place tight to TPA3255 BST_A/B/C/D pins
+R20-R23,Power Stage,4,100R 0.25W snubber,0805,SMT,RC0805FR-07100RL,Yageo,TBD,ERJ-6ENF1000V (Panasonic),Active,0.05,v1,Switch-node RC snubber per TI EVM
+C24-C27,Power Stage,4,100pF 100V C0G snubber,0805,SMT,C0805C101J1GACTU,Kemet,TBD,GRM2165C2A101JA01D (Murata),Active,0.10,v1,Switch-node RC snubber per TI EVM
+C30-C33,Power Input,4,2200uF 35V low-ESR 105C,RADIAL-16x25mm,THT,EEU-FR1V222,Panasonic,TBD,UHE1V222MHD (Nichicon),Active,4.50,v1,PVDD bulk caps (48V upgrade swaps to 63V)
+C34-C37,Power Stage,4,10uF 50V X7R PVDD local,1210,SMT,CL32B106KBJNNNE,Samsung,TBD,GRM32ER71H106KA12L (Murata),Active,0.65,v1,Close to PVDD pins (1 per half-bridge)
+C38-C45,Power Stage,8,0.1uF 50V X7R HF decouple,0603,SMT,CL10B104KB8NNNC,Samsung,TBD,GRM188R71H104KA93D (Murata),Active,0.04,v1,Close to PVDD/GVDD/VDD pins
+F1,Power Input,1,10A 32V slow-blow blade/5x20 fuse + holder,TH-5x20,THT,0218010.MXP,Littelfuse,TBD,BK/GMC-10-R (Eaton),Active,2.80,v1,Input overcurrent protection for 24V/6A rail
+D1,Power Input,1,SMBJ30A 30V TVS (48.4V clamp),SMB,SMT,SMBJ30A,Littelfuse,TBD,SMBJ30A-13-F (Diodes Inc.),Active,0.90,v1,Clamp < 60V P-MOS Vds and < 69V TPA3255 abs max
+Q1,Power Input,1,-60V -30A 16mR P-MOS reverse polarity,PowerPAK-SO-8L,SMT,SQJ461EP-T1_GE3,Vishay,TBD,SUD50P06-15L-GE3 (Vishay),Active,5.50,v1,True 60V P-MOS (40V AOD4185 insufficient under 48.4V TVS clamp); add 12V gate Zener
+D2,Power Input,1,12V Zener + 100k gate clamp for Q1,SOD-123,SMT,MMSZ5242B-7-F,Diodes Inc.,TBD,BZT52C12-7-F (Diodes Inc.),Active,0.15,v1,Protects Q1 Vgs <= 20V on 24V rail
+RT1,Power Input,1,Soft-start NTC/MOSFET inrush limiter,TH-10mm,THT,SL15-5R007,Ametherm,TBD,SCK-056 (Thinking) or Q1 RC slew soft-start,Active,3.50,v1,Limits bulk cap charging surge on 24V/6A SMPS (eval RC slew on Q1 in Phase 2)
+U2,Aux Power,1,LM5164 100V/1A buck -> 12V,HSOIC-8-EP,SMT,LM5164DDAR,TI,TBD,MP4560DN-LF-Z (MPS 55V cost-down),Active,6.50,v1,24V->12V rail (100V rating supports future 48V upgrade)
+U3,Aux Power,1,MP2315 24V/3A buck -> 5V digital,TSOT-23-8,SMT,MP2315GJ-Z,MPS,TBD,TPS562201DDCR (TI),Active,2.80,v1,12V->5V digital rail for logic/ctrl-panel
+U4,Aux Power,1,TPS7A2033 3.3V low-noise LDO,SOT-23-5,SMT,TPS7A2033PDBVR,TI,TBD,AP2112K-3.3TRG1 (Diodes Inc.),Active,2.20,v1,5V->3.3V rail (Vin max 6.5V; OK from 5V digital)
+U5,Aux Power,1,ADP7118-5.0 20V/200mA low-noise LDO -> +5V ana,SOIC-8-EP,SMT,ADP7118ARDZ-5.0,ADI,TBD,TPS7A4901DGNR (TI MSOP-8-EP),Active,6.50,v1,12V->+5V analog; exposed pad mandatory for 0.56W dissipation (no SOT-23-5)
+U6,Aux Power,1,LM27761 low-noise inverting charge pump + LDO -> -5V,WSON-8,SMT,LM27761DSGR,TI,TBD,TPS60403DBVR + LC/RC filter (TI),Active,6.00,v1,+5V->-5V analog on amp-core; self-contained +/-5V in Phase A & B
+L5-L6,Aux Power,2,22uH/10uH shielded buck inductors (12V & 5V),SMD-5040,SMT,SRP5030T-220M,Bourns,TBD,SWPA5040S220MT (Sunlord),Active,1.60,v1,Aux buck inductors for U2 and U3
+U7-U9,Input Stage,3,OPA1656 dual RRO ultra-low-noise op-amp,SOIC-8,SMT,OPA1656IDR,TI,TBD,OPA1678IDR (TI RRO cost-down; do NOT use NE5532 on +/-5V),Active,8.50,v1,L/R input buffer + SE-to-differential (-3dB default)
+U10,Input Stage,1,PGA2311 stereo electronic volume (Phase B DNP),SOIC-16,SMT,PGA2311U,TI,TBD,PGA2311UA (TI),Active,35.00,phase_b,Footprint on amp-core; Phase A bypassed with 0R jumpers; SPI via J4
+D3,Input Stage,1,SRV05-4 low-cap ESD protection array,SOT-23-6,SMT,SRV05-4.TCT,Semtech,TBD,USBLC6-2SC6 (ST),Active,0.60,v1,Place immediately next to RCA input jack J3
+C50-C55,Input Stage,6,4.7uF 50V 5% film audio coupling,TH-5mm,THT,MKS2B044701K00JSSD,WIMA,TBD,R82CC4470AA70J (Kemet) / UKZ1H4R7MDM (Nichicon BP),Active,1.90,v1,AUDIO_PATH coupling (RCA->buf & drv->TPA3255); NO X7R/X5R ceramics
+R50-R57,Input Stage,8,10k / 3.57k 0.1% 25ppm thin-film diff matched,0603,SMT,ERA-3AEB103V,Panasonic,TBD,RT0603BRD0710KL / RT0603BRD073K57L (Yageo),Active,0.35,v1,0.1% matched resistors for >60dB CMRR SE-to-diff stage
+K1-K2,Protection,2,G5LE-1A-DC12 12V SPST-NO power relay,TH-RELAY,THT,G5LE-1A-DC12,Omron,TBD,G2R-1A-E-DC12 (Omron 16A/30VDC high-margin),Active,5.50,v1,Rated 8A@30VDC resistive (4A inductive); HW pulls TPA RESET low first
+U11,Protection,1,LM393 dual comparator (BTL diff DC window),SOIC-8,SMT,LM393DR,TI,TBD,TLV1702AIDR (TI),Active,0.60,v1,Monitors V(SPK+)-V(SPK-) via balanced 100k/11.11k + 22uF BP LPF
+U12,Protection,1,TPS3808G01 voltage supervisor + programmable delay,SOT-23-6,SMT,TPS3808G01DBVR,TI,TBD,TLV809K33DBVR + RC delay (TI),Active,3.80,v1,Phase A standalone power-on RESET->relay delay & 24V brownout fast-cut
+C60-C61,Protection,2,22uF 25V bipolar electrolytic (DC sense LPF),RADIAL-5x11mm,THT,UES1E220MEM,Nichicon,TBD,UVP1E220MDD (Nichicon),Active,0.90,v1,Non-polarized differential LPF cap across BTL sense divider (tau=0.44s)
+Q2-Q4,Protection,3,2N7002 / MMBT3904 relay & fault logic drivers,SOT-23,SMT,MMBT3904LT1G,onsemi,TBD,2N7002LT1G (onsemi),Active,0.10,v1,Low-side relay drivers + HW fault AND gate + 1N4148 flyback
+J1,Connectors,1,XT60PW-M right-angle PCB 24V power input,TH-XT60,THT,XT60PW-M,Amass,TBD,XT60PB-M (Amass vertical),Active,2.80,v1,Locked decision: XT60 24V SELV input (>=10A)
+J2,Connectors,4,4mm speaker binding post (2x Red + 2x Black),PANEL-4mm,THT,4mm-BP-GOLD,Generic/Pomona,TBD,Pomona 3770-0 / 3770-2,Active,4.50,v1,Standard HiFi bare-wire / banana / spade speaker outputs
+J3,Connectors,1,Dual RCA female right-angle gold-plated,TH-RCA,THT,RCJ-2123,Same Sky (CUI),TBD,Cliff FCR681482R,Active,4.20,v1,Standard stereo line-level RCA input
+J4-J9,Connectors,1,Pin headers/IDC/NTC/fan/test-points assortment,TH-2.54mm,THT,2.54MM-HDR-KIT,Generic,TBD,Wurth 61201021621 + Harwin M20,Active,6.50,v1,2x5 IDC (ctrl-panel), 2x6 EXP, 2x3 SWD, 2-pin NTC/FAN, test loops
+MISC_R_C,Passives,1,General 0603/0805 LCSC Basic R/C/LED/diodes lot,0603/0805,SMT,BASIC-KIT-V1,Yageo/Samsung,TBD,Uni-Royal / Murata Basic,Active,16.00,v1,Pull-ups/downs, buck feedback, 100k/11.11k 1% DC sense, flyback diodes, 0R bypass
+PCB1,PCB,1,amp-core 4-layer FR4 100x80mm 1.6mm 1oz/1oz,PCB-4L,PCB,ECA1-AMPCORE-REVA,JLCPCB,N/A,PCBWay 4L FR4,Active,24.00,v1,100-unit amortized 4-layer PCB cost estimate
+PSU1,External,1,Mean Well GST160A24-R7B 24V/6.67A SELV brick,EXT-BRICK,EXT,GST160A24-R7B,Mean Well,N/A,GST120A24-R7B (5A 8ohm-only) / Delta MDS-150BAS24,Active,85.00,external,Certified external 24V SELV PSU (needs R7B 4-pin DIN -> XT60 adapter)
+MECH1,External,1,Aluminum extrusion enclosure 200x80x60mm + hardware,EXT-MECH,EXT,ECA1-ENCL-200x80x60,Custom/Ali,N/A,Hammond 1455T2201BK,Active,115.00,external,Top plate acts as <=3.0 C/W heatsink
+TIM1,External,1,0.5mm 6-8W/mK silicone thermal pad (TPA3255 top),EXT-TIM,EXT,TP-3-0.5MM,Arctic/Laird,N/A,Laird Tflex HD90000 0.5mm / Gelid GP-Extreme 0.5mm,Active,10.00,external,Thermal model proved 0.5mm pad drops 4ohm EVT Tj by ~45C vs 1.5mm pad
+CABLE1,External,1,4-pin DIN to XT60 power adapter + internal wire,EXT-CABLE,EXT,XT60-R7B-ADAPT,Custom,N/A,DIY 16AWG silicone pigtail,Active,25.00,external,Connects GST160A24-R7B to rear XT60 (>=16AWG)

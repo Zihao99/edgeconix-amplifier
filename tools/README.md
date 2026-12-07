@@ -6,8 +6,9 @@
 
 | 脚本 | 用途 |
 |---|---|
-| `run_sims.sh` | 运行 `sim/**/*.sp` 全部 ngspice 测试台 |
+| `run_sims.sh` | 运行 `sim/**/*.sp` 与 `sim/**/*.py` 全部仿真测试台 |
 | `kicad_check.sh` | 对 `hardware/**/*.kicad_pro` 跑 ERC/DRC |
+| `bom/check_bom.py` | 校验 `tools/bom/amp-core-v1.csv` 生命周期/替代料/工程红线并汇总成本 |
 
 ## 计划
 

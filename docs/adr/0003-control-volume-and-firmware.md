@@ -45,7 +45,7 @@
 **分阶段：**
 
 - **Phase A（v1 核心）**：不做 MCU，固定增益；amp-core 可独立工作、测量、开源。
-- **Phase B（v1.1/v2）**：独立 ctrl-panel，STM32G431CBU6 + PGA2311 + OLED/编码器/IR + 保护监控 + USB DFU。
+- **Phase B（v1.1/v2）**：独立 ctrl-panel（STM32G431CBU6 + OLED/编码器/IR + 保护监控 + USB DFU），通过 SPI 控制位于 `amp-core` 预留位上的 PGA2311，不把模拟音频引到前面板排线。
 - **无线/DAC/DSP**：作为 io-expansion 扩展板，不进入首版必需范围。
 
 ## 理由

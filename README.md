@@ -39,6 +39,7 @@
 - [系统架构](docs/02-system-architecture.md) — 信号链、电源树、板卡、仿真、固件、测试、仓库
 - [路线图](docs/03-roadmap.md) — 分阶段里程碑和第一批任务
 - [风险清单](docs/04-risk-register.md) — 主要风险、触发条件和缓解措施
+- [市场定位与差异化](docs/05-market-and-differentiation.md) — 市售对标、差异化卖点与客户画像
 - [许可证方案](docs/licensing.md) — 硬件/固件/文档的许可证选择
 - [架构决策记录](docs/adr/) — 关键取舍的背景和后果
 

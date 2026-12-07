@@ -28,23 +28,23 @@
 
 ### 1.1 仿真
 
-- [ ] 输入缓冲 AC/噪声/THD（OPA1656 模型）。
-- [ ] 单端转差分 CMRR/THD/摆幅。
-- [ ] 输出滤波 4Ω/8Ω/开路频响、Q、振铃、Monte Carlo。
-- [ ] DC 保护阈值/延时/20Hz 误触发。
-- [ ] 电源 buck 纹波/负载瞬态。
-- [ ] 1D 热模型：2×30W/8Ω/25°C、2×50W/4Ω 短时。
-- [ ] 系统功率/效率/成本预算。
+- [x] 输入缓冲与单端转差分 AC/摆幅/隔直验证（`sim/input/diff_driver.sp`）。
+- [x] 输出滤波 4Ω/8Ω/空载频响、Q、Zobel 阻尼与 Monte Carlo（`sim/output-filter/lc_filter.sp`、`monte_carlo.py`）。
+- [x] BTL 差分 DC 保护阈值/延时/20Hz 误触发（`sim/protection/dc_detect.sp`）。
+- [x] 电源 buck/LDO/电荷泵纹波与负载瞬态（`sim/power/buck_ripple.sp`）。
+- [x] 1D/瞬态热模型：2×30W/8Ω/25°C、40°C 烧机、2×50W/4Ω 10min EVT（`sim/thermal/thermal_model.py`）。
+- [x] 系统功率/削顶余量/效率/成本预算（`sim/system/budget.py`）。
 
-### 1.2 选型
+### 1.2 选型（见 `tools/bom/amp-core-v1.csv` 与 `make bom`）
 
-- [ ] TPA3255 正品渠道/价格/库存/替代。
-- [ ] 10µH/12A 屏蔽电感：Bourns/Sagami/Würth/国产替代，DCR/饱和/价格。
-- [ ] bulk cap、薄膜电容、bootstrap、snubber。
-- [ ] 运放：OPA1656 vs NE5532 成本/指标。
-- [ ] 继电器、TVS、P-MOS、buck、LDO、连接器。
-- [ ] 24V/6A 电源推荐型号（Mean Well/Delta/其他）。
-- [ ] 机箱/散热器方案与尺寸。
+- [x] TPA3255 正品渠道/价格/替代（`TPA3255DDVR`，LCSC `C468240`）。
+- [x] 10µH 屏蔽电感：`Bourns SRP1265A-100M`（15.5A Isat，羰基铁粉）+ Würth/Sunlord 替代。
+- [x] bulk cap（`Panasonic EEU-FR1V222`）、薄膜电容（`WIMA MKS2` 0.68µF/0.47µF/4.7µF）、Zobel（`15Ω/2W`）、bootstrap/snubber。
+- [x] 运放：`OPA1656IDR`（低成本轨到轨替代 `OPA1678IDR`，±5V 下排除 NE5532）。
+- [x] 继电器（`Omron G5LE-1A-DC12` / 替 `G2R-1A-E-DC12`）、TVS（`SMBJ30A`）、真 60V P-MOS（`SQJ461EP-T1_GE3`）、`LM5164` / `MP2315` / `ADP7118ARDZ-5.0` / `LM27761`、`XT60PW-M`。
+- [x] 24V/6A 电源推荐型号（`Mean Well GST160A24-R7B` 24V/6.67A + R7B→XT60 转接线）。
+- [x] 机箱/散热器/导热垫初定（200×80×60mm 铝型材 + `0.5mm / 6–8W/mK` 导热垫）。
+- [ ] 下单打样前逐项核实 `tools/bom/amp-core-v1.csv` 中剩余 `lcsc=TBD` 的 LCSC C 料号与实时库存。
 
 **Gate**：仿真门槛通过；BOM 初稿 ≤ 目标；关键器件有替代料。
 
