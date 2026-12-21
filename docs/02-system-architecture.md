@@ -8,7 +8,7 @@
 2. **模块化**：amp-core、ctrl-panel、io-expansion 分开，DIY 者可按需组装。
 3. **失效安全**：继电器默认断开，硬件保护独立于固件，固件挂了也不能输出直流。
 4. **仿真先行，实测为准**：仿真用来排除明显错误和优化参数，不能替代 EVT/DVT 测量。
-5. **开源工具链**：KiCad + ngspice + Python + arm-none-eabi-gcc，不依赖闭源 EDA。
+5. **高可复现工具链**：立创 EDA 专业版（LCEDA Pro，原生衔接 LCSC/JLCPCB；里程碑导出原理图 PDF、Gerber/BOM/CPL、3D STEP 及可选 KiCad 工程）+ ngspice + Python + arm-none-eabi-gcc。
 6. **成本是设计输入**：每个器件都要问“能不能去掉/替代/用 Basic 件”。
 
 ---
@@ -173,7 +173,7 @@ XT60 24V ──► 保险丝 10A ──► TVS ──► P-MOS 反接保护 ─�
 
 ### 4.1 amp-core（必做）
 
-- 尺寸目标 ≤100×80mm，4 层。
+- 尺寸 `100×95mm`（JLCPCB `≤100×100mm` 4 层特惠档内），4 层。
 - 内容：24V 输入保护、辅助电源（含 ±5V 模拟轨）、输入缓冲/差分驱动、PGA2311 预留位（Phase A 0Ω 旁路）、TPA3255、输出滤波、BTL 差分 DC 保护/模拟上电延时/继电器、连接器、测试点。
 - 可独立工作：固定增益，接 24V 和音箱即可。
 
@@ -353,32 +353,34 @@ sim/
 
 ## 7. 电路设计流程
 
-### 7.1 KiCad 工程
+### 7.1 硬件工程组织（立创 EDA 专业版为主，里程碑附 PDF / 可选 KiCad 导出）
 
 ```text
 hardware/
 ├── amp-core/
-│   ├── amp-core.kicad_pro
-│   ├── amp-core.kicad_sch
-│   ├── amp-core.kicad_pcb
-│   └── sheets/
-│       ├── 01-power.kicad_sch
-│       ├── 02-input.kicad_sch
-│       ├── 03-amp.kicad_sch
-│       ├── 04-protection.kicad_sch
-│       └── 05-connectors.kicad_sch
+│   ├── README.md
+│   ├── schematic-guide.md      5 张子图逐引脚设计与检查清单
+│   ├── source/                 立创 EDA 专业版离线工程源文件（里程碑提交）
+│   ├── exports/
+│   │   ├── amp-core-sch.pdf    完整层次化原理图 PDF（便于直接审阅）
+│   │   ├── amp-core.step       整板 3D 模型（供机械/散热干涉核对）
+│   │   └── kicad/              可选：从 LCEDA Pro 导出的 KiCad 兼容工程
+│   └── sheets 逻辑划分（在 LCEDA Pro 内分 5 张图页）：
+│       ├── 01-power            24V 输入保护、反接/软启动、12V/5V/3.3V/±5V 辅助电源
+│       ├── 02-input            RCA ESD/RF、3.3µF 隔直、OPA1656 缓冲/差分、PGA2311 预留位
+│       ├── 03-amp              TPA3255DDVR 功率级、10µH/0.68µF/47nF + 15Ω/0.47µF Zobel
+│       ├── 04-protection       BTL 差分 DC 检测、LM393、TPS3808G01 延时/掉电、G5LE 继电器
+│       └── 05-connectors       XT60、4mm 接线柱、RCA、10-pin IDC、12-pin EXP、测试点
 ├── ctrl-panel/
 ├── io-expansion/
 └── libs/
-    ├── edgeconix.kicad_sym
-    ├── edgeconix.pretty/
-    └── 3d/
 ```
 
-- 所有符号/封装项目本地化，不依赖全局库；每个器件有 MPN、LCSC、替代料。
-- 层次化原理图按功能分 sheet；电源/功率/模拟/数字分区分明。
+- **LCSC 绑定**：在 LCEDA Pro 中直接绑定立创商城器件（自动关联 LCSC C 料号、封装、3D 模型与贴片方向），并把最终导出的 BOM 回填同步到 `tools/bom/amp-core-v1.csv`，用 `make bom` 做红线校验。
+- 原生目录随设计提交，导出与评审见 [Rev A](../hardware/amp-core/README.md)。
+- 层次化原理图按上述 5 张图页拆分；电源/功率/模拟/数字分区分明。
 - 网络类：`PVDD`、`12V`、`5V`、`3V3`、`AUDIO`、`HV`、`GND`。
-- 测试点：PVDD、12V、5V、3.3V、−5V、GND、TPA FAULT、CLIP、输入/输出。
+- 测试点：PVDD、12V、5V、3.3V、+5VA、−5VA、GND、TPA FAULT、CLIP、RESET、输入/输出。
 
 ### 7.2 设计规则（初版）
 
@@ -593,7 +595,7 @@ BOOT ──► SELF_TEST ──► STANDBY ──► MUTE ──► RUN
 
 ### 11.1 机箱概念
 
-- 铝型材机箱，约 200×80×60mm；前面板 3mm 铝，后板 2mm 铝。
+- 铝型材机箱，200×150×60mm，净空见[机箱选型](../mechanical/enclosure/README.md)；前面板 3mm 铝，后板 2mm 铝。
 - 顶板/底板兼散热器；TPA3255 通过导热垫压到顶部铝板。
 - 前面板：编码器、OLED、电源/故障 LED（Phase B）。
 - 后面板：RCA L/R、接线柱 L/R、XT60、电源开关、保险丝座。
@@ -603,7 +605,7 @@ BOOT ──► SELF_TEST ──► STANDBY ──► MUTE ──► RUN
 
 ```text
 TPA3255 PowerPAD（顶部）
-  → 导热垫 1.5mm/6W/mK
+  → 导热垫 0.5mm/6–8W/mK（1.5mm 仅作仿真对照）
   → 铝块/散热器
   → 机箱顶板
   → 环境
@@ -653,6 +655,6 @@ TPA3255 PowerPAD（顶部）
 2. 建立测量台架：24V/10A 电源、假负载、音频分析仪（或先借/租）。
 3. 写第一批 ngspice 测试台：输入缓冲（−3dB）、差分驱动、输出滤波、DC 保护。
 4. 用 TPA3255 EVM 或已知良好的模块在 24V 下做基准测量，校准行为模型。
-5. 创建 amp-core KiCad 原理图，先电源/功率/保护，后输入/连接器。
+5. 按 `hardware/amp-core/schematic-guide.md` 在立创 EDA 专业版创建 `amp-core` 5 张原理图页（先电源/功率/保护，后输入/连接器）。
 6. 5 台 EVT 打样，按测试矩阵测量并归档。
 7. 根据 EVT 结果决定是否做 24V PFFB 或直接做 48V PFFB 独立版；是否合并 ctrl-panel。

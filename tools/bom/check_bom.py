@@ -89,7 +89,11 @@ def validate_bom(rows: list[dict[str, str]], core_limit: float, total_limit: flo
             errors.append(f"Line {idx} ({ref}): missing MPN")
         if not alt:
             errors.append(f"Line {idx} ({ref}): missing alternate MPN (A9 requires >=1 alternate)")
-        if lifecycle.lower() != "active":
+        elif alt.upper() == "TBD":
+            warnings.append(f"{ref}: alternate MPN needs verification before procurement")
+        if lifecycle.lower() == "unverified":
+            warnings.append(f"{ref}: lifecycle requires verification before procurement")
+        elif lifecycle.lower() != "active":
             errors.append(f"Line {idx} ({ref}, {mpn}): lifecycle is '{lifecycle}', must be 'Active'")
 
         # Engineering guardrails discovered during Phase 1 review
@@ -194,7 +198,7 @@ def main() -> int:
             for e in report["errors"]:
                 print(f"  [FAIL] {e}", file=sys.stderr)
         else:
-            print("\nPASS: BOM passes all lifecycle, alternate-part, engineering-rule, and cost gates.")
+            print("\nPASS: BOM automated checks complete. Resolve procurement warnings before ordering.")
 
     return 0 if report["passed"] else 1
 

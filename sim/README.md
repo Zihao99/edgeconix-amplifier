@@ -10,7 +10,7 @@ ngspice 与 Python 仿真。目标不是“仿真出好指标”，而是：
 ## 工具
 
 - ngspice（`brew install ngspice`）
-- Python 3 + numpy/scipy/matplotlib
+- Python 3 + NumPy，绘图可选 Matplotlib，见[复现环境](environment.md)
 - KiCad + ngspice（可选）
 
 ## 运行

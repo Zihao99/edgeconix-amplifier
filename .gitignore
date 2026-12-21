@@ -84,6 +84,15 @@ htmlcov/
 *.pem
 *.key
 
+# Node / local EDA bridge skill
+node_modules/
+.agents/skills/easyeda-api-skill/
+
 # OS / temporary
 *.tmp
 *.temp
+
+# Generated Rev A release artifacts
+fab/ECA-1-RevA/*
+!fab/ECA-1-RevA/README.md
+!fab/ECA-1-RevA/manifest.json

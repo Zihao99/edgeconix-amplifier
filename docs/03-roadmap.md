@@ -28,7 +28,7 @@
 
 ### 1.1 仿真
 
-- [x] 输入缓冲与单端转差分 AC/摆幅/隔直验证（`sim/input/diff_driver.sp`）。
+- [x] Rev A 3.3µF 标称和 ±5% 同向容差通过 `make rev-a-check`。输入缓冲与单端转差分 AC/摆幅/隔直验证（`sim/input/diff_driver.sp`）。
 - [x] 输出滤波 4Ω/8Ω/空载频响、Q、Zobel 阻尼与 Monte Carlo（`sim/output-filter/lc_filter.sp`、`monte_carlo.py`）。
 - [x] BTL 差分 DC 保护阈值/延时/20Hz 误触发（`sim/protection/dc_detect.sp`）。
 - [x] 电源 buck/LDO/电荷泵纹波与负载瞬态（`sim/power/buck_ripple.sp`）。
@@ -39,12 +39,12 @@
 
 - [x] TPA3255 正品渠道/价格/替代（`TPA3255DDVR`，LCSC `C468240`）。
 - [x] 10µH 屏蔽电感：`Bourns SRP1265A-100M`（15.5A Isat，羰基铁粉）+ Würth/Sunlord 替代。
-- [x] bulk cap（`Panasonic EEU-FR1V222`）、薄膜电容（`WIMA MKS2` 0.68µF/0.47µF/4.7µF）、Zobel（`15Ω/2W`）、bootstrap/snubber。
+- [x] bulk cap（`Panasonic EEU-FR1V222L`）、薄膜电容（`WIMA MKS2` 0.68µF/0.47µF）、Zobel（`15Ω/2W`）、bootstrap/snubber。
 - [x] 运放：`OPA1656IDR`（低成本轨到轨替代 `OPA1678IDR`，±5V 下排除 NE5532）。
 - [x] 继电器（`Omron G5LE-1A-DC12` / 替 `G2R-1A-E-DC12`）、TVS（`SMBJ30A`）、真 60V P-MOS（`SQJ461EP-T1_GE3`）、`LM5164` / `MP2315` / `ADP7118ARDZ-5.0` / `LM27761`、`XT60PW-M`。
 - [x] 24V/6A 电源推荐型号（`Mean Well GST160A24-R7B` 24V/6.67A + R7B→XT60 转接线）。
-- [x] 机箱/散热器/导热垫初定（200×80×60mm 铝型材 + `0.5mm / 6–8W/mK` 导热垫）。
-- [ ] 下单打样前逐项核实 `tools/bom/amp-core-v1.csv` 中剩余 `lcsc=TBD` 的 LCSC C 料号与实时库存。
+- [x] 机箱/散热器/导热垫初定（定制 200×150×60mm + `0.5mm / 6–8W/mK` 导热垫）。
+- [ ] 下单打样前逐项核实 `tools/bom/amp-core-v1.csv` 中的料号、替代料、库存与报价，拆分合并物料行。
 
 **Gate**：仿真门槛通过；BOM 初稿 ≤ 目标；关键器件有替代料。
 
@@ -52,23 +52,28 @@
 
 ## Phase 2 · 原理图与 PCB（3–4 周）
 
-**目标**：做出可打样的 amp-core。
+**目标**：做出可打样的 amp-core。以下页级检查结果为历史记录，当前版本待复核。
 
-- [ ] 创建 KiCad 工程、层次化 sheet、项目库。
-- [ ] 24V 输入保护/辅助电源原理图。
-- [ ] 输入缓冲/差分驱动原理图。
-- [ ] TPA3255 功率级/输出滤波原理图。
-- [ ] DC 保护/继电器/连接器原理图。
-- [ ] ERC 零错误；BOM 带 MPN/LCSC/替代料。
-- [ ] 4 层叠层/设计规则/placement。
-- [ ] 功率环路、输出滤波、热焊盘、模拟分区布局。
-- [ ] DRC 零错误；24V 间距复核。
-- [ ] 设计评审（电源/热/EMC/可制造性）。
+- [x] 在立创 EDA 专业版创建 `EdgeConix-ECA1-AmpCore` 工程与 5 张层次化原理图页，绑定 LCSC 真实器件并回填 `tools/bom/amp-core-v1.csv`（C50–C55 已改本地器件，采购编码与替代料待核实）。
+- [x] `01-power`：24V 输入保护（保险丝/TVS/60V P-MOS 反接/NTC/Bulk）与五路辅助电源原理图（0 错误 0 警告）。
+- [x] `02-input`：RCA ESD/RF、3.3µF 薄膜隔直、OPA1656 缓冲、PGA2311 预留位（DNP+0Ω旁路）、−3dB 单端转差分原理图（0 错误 0 警告）。
+- [x] `03-amp`：TPA3255DDVR 功率级、Snubber、SPICE 优化 10µH/0.68µF/47nF LC 与 15Ω/0.47µF 差分 Zobel 原理图（0 错误 0 警告）。
+- [x] `04-protection` & `05-connectors`：BTL 差分 DC 检测（LM393）、TPS3808G01 防 POP/24V 掉电快断、双继电器、XT60/接线柱/RCA/IDC/EXP/TP1–12 原理图（全工程 0 错误，仅 J5 预留扩展口 7 脚单端提示）。
+- [x] 4 层叠层/设计规则/placement（`100×95mm`，204 器件全分区布局，4×M3 安装孔，`POWER_HIGH`/`POWER_AUX` 线宽规则）。
+- [x] 完成四层布线。当前源文件记录统计见 `make hw-check`。
+- [ ] 前版记录 ERC/DRC 零错误，当前归档版待重新检查和留证。
+- [ ] 导出原理图 PDF / 3D STEP 归档到 `hardware/amp-core/exports/`，完成设计评审（电源/热/EMC/可制造性）。
 - [ ] 生成 Gerber/CPL/BOM/iBOM，打样 5 台。
 
 **Gate**：ERC/DRC 零错误；评审通过；打样文件完整。
 
 ---
+
+## Phase 2.5 · Rev A 归档与复现（当前）
+
+- [x] 保存原生工程，统一成本计算，建立 CI 和 [EVT 计划](measurements/README.md)。
+- [ ] 完成[打样前评审](../hardware/amp-core/reports/design-review.md)，复核原理图与 PCB，归档报告。
+- [ ] 核对机箱 STEP 干涉，更新报价，生成[制造包](../fab/ECA-1-RevA/README.md)。
 
 ## Phase 3 · EVT 上电与测量（2–3 周）
 
@@ -139,21 +144,6 @@
 - [ ] 发布公告/测量摘要。
 
 **Gate**：发布检查表全过；至少一台外部复现（理想）。
-
----
-
-## 最近 10 件事（按顺序）
-
-1. 复盘 D1–D10：D1/D2/D4/D7 已定（纯模拟核心 / 24V 2×30W / 标准+PFFB 独立版 / CERN-OHL-S+Apache+CC-BY-SA），剩余 D3/D5/D6/D8/D9/D10。
-2. 确认测量设备（QA403/E1DA/借用）。
-3. 买/借 TPA3255 EVM 或已知良好的参考板，在 24V 下做基准测量。
-4. 写输入缓冲/差分驱动 ngspice 测试台。
-5. 写输出滤波 + Monte Carlo 测试台。
-6. 写 DC 保护测试台。
-7. 做 1D 热模型，算 2×30W/8Ω、2×50W/4Ω 的散热器需求。
-8. 锁定电感/电容/继电器/电源型号，更新 BOM。
-9. 创建 amp-core KiCad 原理图（先电源/功率/保护）。
-10. 评审后打样 5 台 EVT。
 
 ---
 

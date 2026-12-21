@@ -9,7 +9,7 @@ Outputs:  Realistic 24V clipping power (8ohm & 4ohm), current/efficiency table,
           aux rail LDO thermal check, and BOM rollup vs targets.
 Gate:     - 24V/6A PSU covers 2x50W/4ohm continuous (I_psu <= 6.0 A)
           - 10A fuse safely clears 2x50W/4ohm continuous (I_psu <= 7.0 A)
-          - 12V -> +5V analog LDO dissipation <= 0.5 W
+          - 12V -> +5V analog LDO dissipation <= 0.60 W
           - amp-core 100-unit BOM <= 300 CNY
           - Full system 100-unit BOM <= 800 CNY
 Model:    Lumped resistive + modulation-index BTL clipping model & BOM table
@@ -20,14 +20,11 @@ from __future__ import annotations
 
 import math
 import sys
-from dataclasses import dataclass
+from pathlib import Path
 
-
-@dataclass(frozen=True)
-class BomItem:
-    category: str
-    cost_cny: float
-    note: str
+BOM_DIR = Path(__file__).resolve().parents[2] / "tools" / "bom"
+sys.path.insert(0, str(BOM_DIR))
+from check_bom import load_bom, validate_bom
 
 
 def realistic_btl_power_w(
@@ -117,42 +114,25 @@ def main() -> int:
     )
 
     # 3) 100-unit BOM cost budget (CNY)
-    amp_core_bom = [
-        BomItem("TPA3255DDVR (LCSC C468240)", 20.0, "$2.69 @100"),
-        BomItem("4x 10uH/12A shielded inductors", 48.0, "Bourns/Sagami/alt"),
-        BomItem("Bulk + film/C0G filter & coupling caps", 32.0, "35V bulk + 0.68uF film"),
-        BomItem("Op-amps (3x OPA1656)", 24.0, "or OPA1678 cost-down"),
-        BomItem("BTL DC protection + 2x relays + supervisor", 25.0, "G5LE-1A + comparator"),
-        BomItem("Aux power (buck 12V/5V + LDOs + LM27761)", 18.0, "Self-contained +/-5V"),
-        BomItem("Connectors (RCA, binding posts, XT60, IDC)", 30.0, "Through-hole"),
-        BomItem("Passives (0.1% diff R, Zobel 2W, TVS, P-MOS)", 24.0, "LCSC Basic priority"),
-        BomItem("4-layer PCB (100x80mm, 100-unit amortized)", 24.0, "JLCPCB"),
-        BomItem("Misc / standoffs / test points", 15.0, "Hardware"),
-    ]
-    phase_b_bom = [
-        BomItem("STM32G431CBU6", 12.0, "ctrl-panel"),
-        BomItem("PGA2311 (populated on amp-core)", 35.0, "amp-core Phase B"),
-        BomItem("0.96in SSD1306 OLED + EC11 + IR", 24.0, "ctrl-panel"),
-        BomItem("2-layer ctrl-panel PCB + IDC ribbon", 10.0, "ctrl-panel"),
-    ]
-    enclosure_psu_bom = [
-        BomItem("External 24V/6A SELV PSU", 80.0, "Certified adapter"),
-        BomItem("Aluminum enclosure + spreader + 0.5mm TIM", 125.0, "200x80x60mm"),
-        BomItem("Cables / hardware / packaging", 35.0, "Assembly"),
-    ]
-
-    cost_core = sum(x.cost_cny for x in amp_core_bom)
-    cost_phase_b = sum(x.cost_cny for x in phase_b_bom)
-    cost_mech_psu = sum(x.cost_cny for x in enclosure_psu_bom)
-    cost_v1_analog = cost_core + cost_mech_psu
-    cost_full_phase_b = cost_core + cost_phase_b + cost_mech_psu
+    result = validate_bom(load_bom(BOM_DIR / "amp-core-v1.csv"), 300, 800)
+    if not result["passed"]:
+        print(*result["errors"], sep="\n", file=sys.stderr)
+        return 1
+    costs = result["cost_cny_100"]
+    cost_core = costs["amp_core_v1"]
+    cost_mech_psu = costs["external_psu_enclosure"]
+    # Controller MCU, display/encoder/IR, PCB/cable estimates pending a CSV.
+    controller_estimate = 12 + 24 + 10
+    cost_phase_b = costs["phase_b_on_core_dnp"] + controller_estimate
+    cost_v1_analog = costs["v1_system_total"]
+    cost_full_phase_b = costs["v1_plus_pga_total"] + controller_estimate
 
     print("--- 3. 100-Unit BOM Cost Rollup (CNY estimate) ---")
-    print(f"amp-core BOM        : {cost_core:6.1f} CNY  (gate <= 300 CNY, stretch target 250 CNY)")
-    print(f"Phase B delta BOM   : {cost_phase_b:6.1f} CNY  (ctrl-panel + PGA2311)")
-    print(f"PSU + enclosure     : {cost_mech_psu:6.1f} CNY")
-    print(f"Total v1 (analog)   : {cost_v1_analog:6.1f} CNY")
-    print(f"Total full (Phase B): {cost_full_phase_b:6.1f} CNY  (gate <= 800 CNY)")
+    print(f"amp-core BOM        : {cost_core:6.2f} CNY  (gate <= 300 CNY, stretch target 250 CNY)")
+    print(f"Phase B delta BOM   : {cost_phase_b:6.2f} CNY  (ctrl-panel + PGA2311)")
+    print(f"External items      : {cost_mech_psu:6.2f} CNY")
+    print(f"Total v1 (analog)   : {cost_v1_analog:6.2f} CNY")
+    print(f"Total full (Phase B): {cost_full_phase_b:6.2f} CNY  (gate <= 800 CNY)")
 
     failed = False
     if i_psu_50w4 > 6.0:

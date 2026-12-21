@@ -2,7 +2,11 @@
 
 > 一款面向桌面 HiFi 的开源立体声功放：音质优先、成本可控、可复现、对 DIY 友好。
 
-**状态：架构设计阶段（M0/M1）。当前仓库还没有可直接制造的硬件版本。**
+**Rev A · Phase 2.5 · 打样前评审（2026-12-21）**
+
+[原生工程](hardware/amp-core/source/EdgeConix-ECA1-AmpCore) 已归档，五页原理图和四层 PCB 已设计。七项基线仿真及 [Rev A 输入级](sim/input/expected.md) 的 3.3µF 标称和 ±5% 同向容差仿真通过。[机箱](mechanical/enclosure/README.md) 已完成包络校核。当前工程仍需复核覆铜、ERC/DRC、机箱尺寸和生产文件，尚无 EVT 实测结果。
+
+[评审清单](hardware/amp-core/reports/design-review.md) · [制造归档](fab/ECA-1-RevA/README.md) · [测量计划](docs/measurements/README.md)
 
 **v1 范围已定：纯模拟核心板（amp-core），24V / 2×30W @ 8Ω / 2×50W @ 4Ω，固定增益；MCU/电子音量/显示留到 Phase B。**
 
@@ -19,7 +23,7 @@
 | 控制 | STM32G431，后续加编码器/OLED/IR/保护监控 |
 | 反馈 | 首版芯片内部反馈；PFFB 作为独立实验版本（建议 48V 或重新推导 24V 参数） |
 | 目标 BOM | 功放核心 ≤ ¥300（100 件，目标 ¥250），整机 ≤ ¥600–800（含 24V 电源/机箱，估算） |
-| 工具链 | KiCad + ngspice + Python + arm-none-eabi-gcc |
+| 工具链 | 立创 EDA 专业版（LCEDA Pro，里程碑导出 PDF/STEP，可选 KiCad）+ ngspice + Python + arm-none-eabi-gcc |
 | 许可证 | CERN-OHL-S-2.0（硬件）+ Apache-2.0（固件）+ CC-BY-SA-4.0（文档） |
 
 以上功率和成本均为**设计目标**，不是实测结果。所有指标以 EVT/DVT 测量报告为准。
@@ -30,7 +34,7 @@
 - v1 目标 2×30W/8Ω、2×50W/4Ω；48V 下芯片能力为 2×150W/8Ω（1% THD）、2×315W/4Ω（10% THD），同一平台预留 48V 升级路径（需换 63V bulk cap、100V 前级并复核热/增益）。
 - 0.006% THD+N、>111dB SNR，芯片内部闭环反馈；配合好布局即可达到很好的指标。
 - PFFB 可进一步降低噪声和输出阻抗，但 TI 应用笔记中 TPA3255 空载相位裕量只有约 8.8°，且参数针对约 51V；因此首版标准版不做 PFFB，PFFB 作为独立版本（48V 或重新推导 24V 参数）验证。
-- 24V 下芯片能力富余、固定增益 21.5dB；输入级需要约 −3dB 衰减，详见架构文档。
+- 24V 下 8Ω 功率余量较小、固定增益 21.5dB；输入级需要约 −3dB 衰减，详见架构文档。
 - MA12070 已 EOL，不适合作为新设计基线。
 
 ## 文档地图
@@ -48,7 +52,7 @@
 ```text
 .
 ├── docs/                 需求、架构、路线图、风险、ADR、测量报告
-├── hardware/             KiCad 工程（amp-core / ctrl-panel / io-expansion / libs）
+├── hardware/             硬件工程（立创 EDA 专业版 `.eprj3` + PDF/KiCad 导出；amp-core / ctrl-panel / io-expansion）
 ├── sim/                  ngspice 与 Python 仿真
 ├── firmware/             STM32 固件（Phase B）
 ├── tools/                BOM、测量自动化、仿真辅助脚本
@@ -61,7 +65,12 @@
 
 ```bash
 make doctor    # 检查本机工具链
-make sim       # 运行 sim/ 下的 ngspice 测试台（目前为空）
+python3 -m venv .venv
+source .venv/bin/activate
+python3 -m pip install -r sim/requirements.txt
+make check     # 需要 ngspice，运行文档、工程、BOM 和仿真检查
+make rev-a-check    # 读取原理图隔直电容，检查平坦度和摆幅
+make release-check  # 发布前单独执行，缺件时返回失败
 ```
 
 详细开发流程见 [系统架构](docs/02-system-architecture.md) 与 [路线图](docs/03-roadmap.md)。
@@ -75,7 +84,7 @@ make sim       # 运行 sim/ 下的 ngspice 测试台（目前为空）
 
 ## 参与贡献
 
-项目尚在架构阶段。欢迎在 Issue 中讨论需求、器件选型、测量方法和开源许可证。贡献指南、行为准则和 Issue 模板将在首个硬件版本发布前补齐。
+见[贡献指南](CONTRIBUTING.md)和[复现环境](sim/environment.md)。
 
 ## License
 
