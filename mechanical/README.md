@@ -4,7 +4,7 @@
 
 ## 概念
 
-- 铝型材机箱，约 200×80×60mm；前面板 3mm 铝，后板 2mm 铝。
+- [定制铝型材机箱](enclosure/README.md)，200×150×60mm；前面板 3mm 铝，后板 2mm 铝。
 - TPA3255 PowerPAD 朝上 → 导热垫 → 铝块/散热器 → 顶板。
 - PCB 4×M3 铜柱；连接器位置与 PCB 一致。
 - 前面板：编码器、OLED、LED（Phase B）。

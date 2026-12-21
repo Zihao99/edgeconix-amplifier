@@ -1,0 +1,132 @@
+{
+  "name": "EdgeConix-ECA1-AmpCore",
+  "owner_uuid": "0428fca05bf54ea0ae36b642157e6625",
+  "creator_uuid": "0428fca05bf54ea0ae36b642157e6625",
+  "created_at": "2026-12-07 18:17:12",
+  "updated_at": "2026-12-07 18:17:12",
+  "modifier_uuid": "0428fca05bf54ea0ae36b642157e6625",
+  "content": "EdgeConix Amplifier (ECA-1) amp-core Rev A — 24V 2x30W TPA3255 Class-D Stereo Core",
+  "archive": false,
+  "cbb_project": 0,
+  "thumb": "",
+  "ticket": 1,
+  "g_ticket": 1,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "default_sheet": "5676a415db9fdc10",
+  "branch_uuid": "",
+  "pcb_count": 0,
+  "format": "folder",
+  "profile": {
+    "boards": {
+      "9231ed8d68234319": {
+        "uuid": "9231ed8d68234319",
+        "title": "Board2",
+        "zIndex": 2
+      }
+    },
+    "schematics": {
+      "825aa8ed567f3d4c": {
+        "uuid": "825aa8ed567f3d4c",
+        "name": "Schematic2",
+        "board": "9231ed8d68234319",
+        "source": "",
+        "version": "1796831747895",
+        "updateTime": 1796831747895
+      }
+    },
+    "sheets": {
+      "ad93d9b99e8a5616": {
+        "uuid": "ad93d9b99e8a5616",
+        "title": "01-power",
+        "schematic_uuid": "825aa8ed567f3d4c",
+        "zIndex": 1,
+        "source": "",
+        "version": "1796831747467",
+        "updateTime": 1796831747467
+      },
+      "55517fda72c8b3da": {
+        "uuid": "55517fda72c8b3da",
+        "title": "02-input",
+        "schematic_uuid": "825aa8ed567f3d4c",
+        "zIndex": 2,
+        "source": "",
+        "version": "1796831747895",
+        "updateTime": 1796831747895
+      },
+      "a39f3a2fc038a368": {
+        "uuid": "a39f3a2fc038a368",
+        "title": "03-amp",
+        "schematic_uuid": "825aa8ed567f3d4c",
+        "zIndex": 3,
+        "source": "",
+        "version": "1796831742189",
+        "updateTime": 1796831742189
+      },
+      "9dca96550c54ff45": {
+        "uuid": "9dca96550c54ff45",
+        "title": "04-protection",
+        "schematic_uuid": "825aa8ed567f3d4c",
+        "zIndex": 4,
+        "source": "",
+        "version": "1796665043248",
+        "updateTime": 1796665043248
+      },
+      "fb455b6318badb34": {
+        "uuid": "fb455b6318badb34",
+        "title": "05-connectors",
+        "schematic_uuid": "825aa8ed567f3d4c",
+        "zIndex": 5,
+        "source": "",
+        "version": "1796665063898",
+        "updateTime": 1796665063898
+      }
+    },
+    "pcbs": {
+      "27d188a51228e624": {
+        "uuid": "27d188a51228e624",
+        "title": "PCB2",
+        "board": "9231ed8d68234319",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1797250503905",
+        "updateTime": 1797250503905
+      }
+    },
+    "panels": {
+      "6a8aa6d388878abb": {
+        "uuid": "6a8aa6d388878abb",
+        "title": "amp-core",
+        "zIndex": null
+      }
+    },
+    "blockSymbols": {},
+    "owner": {
+      "uuid": "0428fca05bf54ea0ae36b642157e6625"
+    },
+    "simSchematics": {},
+    "simulations": {}
+  },
+  "config": {
+    "defaultSheet": "5676a415db9fdc10",
+    "settings": {
+      "UNIVERSAL": {
+        "dataType": "UNIVERSAL",
+        "data": {
+          "allowLibRename": true,
+          "defaultNetName": true,
+          "wireMultipleNet": true,
+          "netFlagCrossLayerConnection": true,
+          "netLabelCrossPageConnection": true,
+          "busGenerateNetClass": true,
+          "relevanceDisplayRow": "SINGLE",
+          "relevanceBelongSchPage": "NAME",
+          "relevanceLocation": "ZONE",
+          "multipartCrossLayer": true,
+          "nonElectronicAddIntoBom": false,
+          "nonElectronicUpdatePcb": false
+        }
+      }
+    }
+  }
+}

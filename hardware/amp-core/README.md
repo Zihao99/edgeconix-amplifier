@@ -7,15 +7,16 @@ TPA3255 立体声功放核心板，v1 在 24V 下降额到 2×30W/8Ω、2×50W/4
 - 24V SELV 输入保护（保险丝/TVS/反接/软启动/bulk cap）。
 - 辅助电源：12V、5V digital、3.3V、±5V analog（均在 amp-core 上，Phase A 即可独立给 OPA1656 供电）。
 - 输入缓冲 + PGA2311 预留位（Phase A 0Ω 旁路）+ 单端转差分（OPA1656，默认约 −3dB）。
-- TPA3255 2×BTL + 10µH/1µF 输出滤波。
+- TPA3255 2×BTL + 10µH / 0.68µF + 47nF + 15Ω/0.47µF 差分 Zobel 输出滤波。
 - BTL 差分 DC 保护 + 模拟上电延时/掉电快断 + 2×继电器 + 接线柱。
 - 控制/扩展接口（到 ctrl-panel / io-expansion）。
 - 测试点：PVDD、12V、5V、3.3V、GND、FAULT、CLIP、OUT_L/R。
 
-## 目标尺寸
+## 尺寸与叠层（REV A 已冻结）
 
-- ≤100×80mm，4 层，1.6mm，外层 1oz/2oz。
-- 安装孔 4×M3，连接器位置按机箱定义。
+- **100×95mm**（仍在 JLCPCB `≤100×100mm` 4 层特惠档内），4 层，1.6mm，外层 1oz（可选 2oz）/ 内层 1oz。
+- 叠层分配：`Top`（SMT 主器件与功率/模拟走线）/ `Inner1`（完整 `AGND` + `PGND` 分割地平面，仅由 `R_GND0` 单点桥接）/ `Inner2`（`PVDD` + `+12V` + `+5V_ANA` 电源平面）/ `Bottom`（辅助走线 + `AGND`/`PGND` 覆铜）。
+- 安装孔 4×M3 NPTH（`3.2mm` 钻孔 / `5.6mm` 焊环），四角 `(4.5, 4.5)`、`(95.5, 4.5)`、`(4.5, 90.5)`、`(95.5, 90.5)` mm。
 
 ## 关键器件（Phase 1.2 已初定，完整清单见 [`tools/bom/amp-core-v1.csv`](../../tools/bom/amp-core-v1.csv)）
 
@@ -34,17 +35,8 @@ TPA3255 立体声功放核心板，v1 在 24V 下降额到 2×30W/8Ω、2×50W/4
 | 反接 + TVS | `SQJ461EP-T1_GE3` + `SMBJ30A` | 真 60V/16mΩ P-MOS（扛住 48.4V TVS 钳位，40V AOD4185 余量不够） |
 | 电源座 / 推荐电源 | `Amass XT60PW-M` / `Mean Well GST160A24-R7B` | 24V / 6.67A SELV（配 R7B→XT60 转接线） |
 
-## 状态
+## Rev A · Phase 2.5
 
-- [ ] 原理图
-- [ ] PCB
-- [ ] ERC/DRC
-- [ ] EVT
-- [ ] 测量报告
+复制整个 [EdgeConix-ECA1-AmpCore](source/EdgeConix-ECA1-AmpCore) 到独立目录，在嘉立创EDA专业版打开同名 .eprj3 索引。确认 Board2 下有 Schematic2 五页及 PCB2，检查库解析与网络对应。保留原目录结构和 panel。工程内 PCB 记录的编辑版本为 4.1.78。
 
-## 下一步
-
-1. 创建 KiCad 工程与层次化 sheet。
-2. 先画电源/功率/保护，再画输入/连接器。
-3. 按 `docs/02-system-architecture.md` 的设计规则布局。
-4. 打样 5 台，按测试矩阵测量。
+`make hw-check` 核对索引和源文件。详见[变更记录](CHANGELOG.md)、[导出要求](exports/README.md)与[评审清单](reports/design-review.md)。当前版本未完成打样评审。

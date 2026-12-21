@@ -1,0 +1,25 @@
+{
+  "revision": "RevA",
+  "required": [
+    "hardware/amp-core/CHANGELOG.md",
+    "hardware/amp-core/exports/amp-core-sch.pdf",
+    "hardware/amp-core/exports/amp-core.step",
+    "hardware/amp-core/exports/pcb-top.pdf",
+    "hardware/amp-core/exports/pcb-bottom.pdf",
+    "hardware/amp-core/exports/stackup.md",
+    "hardware/amp-core/reports/erc.pdf",
+    "hardware/amp-core/reports/drc.pdf",
+    "hardware/amp-core/reports/design-review.md",
+    "tools/bom/amp-core-v1.csv",
+    "fab/ECA-1-RevA/gerber.zip",
+    "fab/ECA-1-RevA/drill.zip",
+    "fab/ECA-1-RevA/BOM.csv",
+    "fab/ECA-1-RevA/CPL.csv",
+    "fab/ECA-1-RevA/ibom.html",
+    "fab/ECA-1-RevA/assembly-top.pdf",
+    "fab/ECA-1-RevA/assembly-bottom.pdf",
+    "fab/ECA-1-RevA/fabrication-notes.md",
+    "docs/measurements/RevA/report.md",
+    "docs/measurements/RevA/results.csv"
+  ]
+}
